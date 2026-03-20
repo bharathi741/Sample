@@ -1,0 +1,35 @@
+version: '3'
+
+services:
+
+  trading-service:
+    build: ./trading
+    ports:
+      - "5001:3000"
+
+  auth-service:
+    build: ./auth
+    ports:
+      - "5002:3000"
+
+  nifty-service:
+    build: ./nifty
+    ports:
+      - "5003:3000"
+
+  mongodb:
+    image: mongo
+    ports:
+      - "27017:27017"
+
+  prometheus:
+    image: prom/prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana
+    ports:
+      - "3000:3000"
